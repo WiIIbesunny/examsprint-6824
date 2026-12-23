@@ -1,0 +1,25 @@
+{
+  "name": "examsprint",
+  "version": "1.0.0",
+  "description": "Final exam review assistant: knowledge points checklist, progress visualization, countdown timer, smart planning - 100% offline",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Open index.html in browser for manual testing\""
+  },
+  "keywords": [
+    "exam-review",
+    "study-planner",
+    "knowledge-checklist",
+    "progress-tracker",
+    "countdown-timer",
+    "student-tools",
+    "offline",
+    "final-exam"
+  ],
+  "author": "Project Contributors <project@example.invalid>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WiIIbesunny/examsprint.git"
+  }
+}

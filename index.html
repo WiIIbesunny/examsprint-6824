@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamSprint - 期末冲刺助手</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 ExamSprint</h1>
+            <p class="subtitle">知识点清单 · 进度可视化 · 考试倒计时 · 智能规划</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="stat-card">
+                <div class="stat-label">总进度</div>
+                <div class="stat-value" id="totalProgress">0%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="totalProgressBar"></div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">已完成知识点</div>
+                <div class="stat-value"><span id="completedPoints">0</span> / <span id="totalPoints">0</span></div>
+            </div>
+
+            <div class="stat-card highlight">
+                <div class="stat-label">最近考试</div>
+                <div class="stat-value" id="nextExam">未设置</div>
+                <div class="stat-hint" id="daysLeft"></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">每日任务</div>
+                <div class="stat-value" id="dailyTarget">-</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="add-course-section">
+                    <button class="btn btn-primary" id="addCourseBtn">+ 添加课程</button>
+                </div>
+
+                <div class="course-list" id="courseList">
+                    <div class="empty-state">
+                        <p>暂无课程</p>
+                        <p class="hint">点击上方按钮添加课程</p>
+                    </div>
+                </div>
+
+                <div class="export-section">
+                    <h4>数据管理</h4>
+                    <div class="export-buttons">
+                        <button class="btn btn-secondary btn-sm" id="exportBtn">导出</button>
+                        <button class="btn btn-secondary btn-sm" id="importBtn">导入</button>
+                    </div>
+                    <input type="file" id="importFile" accept=".json" hidden>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div class="course-detail" id="courseDetail">
+                    <div class="empty-detail">
+                        <h2>欢迎使用 ExamSprint</h2>
+                        <p>添加课程开始规划你的期末复习</p>
+                        <ul>
+                            <li>✅ 管理多门课程知识点</li>
+                            <li>✅ 实时查看复习进度</li>
+                            <li>✅ 考试倒计时提醒</li>
+                            <li>✅ 智能每日任务规划</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 添加/编辑课程模态框 -->
+        <div class="modal" id="courseModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">添加课程</h3>
+                    <button class="modal-close" id="modalClose">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>课程名称：</label>
+                        <input type="text" id="courseName" placeholder="例如：高等数学">
+                    </div>
+                    <div class="form-group">
+                        <label>考试日期：</label>
+                        <input type="date" id="examDate">
+                    </div>
+                    <div class="form-group">
+                        <label>优先级：</label>
+                        <select id="priority">
+                            <option value="high">高（重点课程）</option>
+                            <option value="medium" selected>中（一般课程）</option>
+                            <option value="low">低（已掌握较好）</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>知识点清单（每行一个）：</label>
+                        <textarea id="knowledgePoints" rows="8" placeholder="例如：&#10;极限与连续&#10;导数与微分&#10;不定积分&#10;定积分&#10;..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="saveCourseBtn">保存</button>
+                    <button class="btn btn-secondary" id="cancelCourseBtn">取消</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>⚡ 所有数据保存在浏览器本地，不上传 | 🔒 100% 离线安全</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
