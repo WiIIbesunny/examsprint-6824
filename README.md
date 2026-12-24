@@ -2,6 +2,18 @@
 
 **期末冲刺助手** - 知识点清单 · 进度可视化 · 考试倒计时 · 智能规划
 
+![ExamSprint 界面总览](docs/screenshots/00-overview.png)
+
+<p align="center">
+  <img src="docs/screenshots/01-home.png" width="19%" alt="首页">
+  <img src="docs/screenshots/02-courses.png" width="19%" alt="课程列表">
+  <img src="docs/screenshots/03-detail.png" width="19%" alt="知识点详情">
+  <img src="docs/screenshots/04-add-course-sheet.png" width="19%" alt="添加课程">
+  <img src="docs/screenshots/05-me.png" width="19%" alt="我的">
+</p>
+
+> 以上截图取自 Android 模拟器中的真实运行画面，内容为合成演示数据（界面顶部带「演示数据」标记），不含任何真实成绩或课程信息。
+
 ## 项目简介
 
 ExamSprint 是一个专为期末复习设计的进度管理工具，帮助学生量化复习进度、减少焦虑、科学规划多门课程的复习计划。
@@ -288,15 +300,16 @@ APK 输出路径：`android/app/build/outputs/apk/debug/app-debug.apk`。
 
 ### 演示截图与录屏
 
-仓库外的交付目录中包含真实 Android 模拟器生成的演示材料：
+仓库 `docs/screenshots/` 下为 Android 模拟器真实运行画面（网页引用的缩小版）：
 
-- `screenshots/00-overview.png`：五个主要界面总览
-- `screenshots/01-home.png`：首页与总进度环
-- `screenshots/02-courses.png`：多课程进度列表
-- `screenshots/03-detail.png`：知识点清单详情
-- `screenshots/04-add-course-sheet.png`：添加课程底部弹层
-- `screenshots/05-me.png`：数据备份与关于页面
-- `screenshots/examsprint-demo.mp4`：真实模拟器操作录屏（720×1600，H.264 30fps，约 21 秒）
+- `00-overview.png`：五个主要界面总览
+- `01-home.png`：首页与总进度环
+- `02-courses.png`：多课程进度列表
+- `03-detail.png`：知识点清单详情
+- `04-add-course-sheet.png`：添加课程底部弹层
+- `05-me.png`：数据备份与关于页面
+
+原始 1080×2400 截图与操作录屏（720×1600，H.264 30fps，约 21 秒）体积较大，未入库；录屏可用 `node tools/capture-demo.mjs` 在已启动的模拟器上重新生成。
 
 录屏内容依次为：首页总进度环 → 底部导航切到课程 → 进入高等数学详情 → 勾选「多元函数微分学」（42%→50%）→ 打开添加课程弹层并取消 → 首页进度环更新为 36% → 我的页。
 
