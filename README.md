@@ -306,7 +306,7 @@ APK 输出路径：`android/app/build/outputs/apk/debug/app-debug.apk`。
 
 ```bash
 # 克隆仓库
-git clone https://github.com/WiIIbesunny/examsprint.git
+git clone https://github.com/WiIIbesunny/examsprint-6824.git
 
 # 直接在浏览器打开 index.html
 # 或使用本地服务器（可选）
@@ -333,4 +333,4 @@ MIT License - 自由使用、修改与分享
 
 ---
 
-**开始你的期末冲刺** 🚀 | [报告问题](https://github.com/WiIIbesunny/examsprint/issues) | [功能建议](https://github.com/WiIIbesunny/examsprint/discussions)
+**开始你的期末冲刺** 🚀 | [报告问题](https://github.com/WiIIbesunny/examsprint-6824/issues) | [功能建议](https://github.com/WiIIbesunny/examsprint-6824/discussions)
