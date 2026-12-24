@@ -1,0 +1,20 @@
+{
+  "appId": "com.examsprint.app",
+  "appName": "ExamSprint",
+  "webDir": "dist",
+  "backgroundColor": "#0f0d1f",
+  "android": {
+    "backgroundColor": "#0f0d1f",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover",
+      "hidden": false
+    }
+  }
+}

@@ -1,10 +1,11 @@
 {
   "name": "examsprint",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Final exam review assistant: knowledge points checklist, progress visualization, countdown timer, smart planning - 100% offline",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Open index.html in browser for manual testing\""
+    "test": "node tools/e2e.mjs",
+    "sync": "node tools/sync-web.mjs"
   },
   "keywords": [
     "exam-review",
@@ -21,5 +22,13 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/WiIIbesunny/examsprint.git"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "puppeteer-core": "^26.3.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
   }
 }

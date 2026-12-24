@@ -259,6 +259,49 @@ tpblwrhu/
 - 如果每日任务过大（> 10 个），说明时间紧迫，需要加速
 - 如果每日任务较小（< 3 个），可以适当放松
 
+## Android 移动版
+
+ExamSprint 现已封装为 Android App，采用 Capacitor 9.2.1，移动端界面为深色渐变主题，包含：
+
+- 顶部总进度环与已掌握/知识点/课程统计
+- 最近考试倒计时与每日复习目标
+- 底部四栏导航与悬浮添加按钮
+- 课程列表、知识点详情、完成状态批量操作
+- 底部弹层添加/编辑课程
+- Android 原生深色状态栏与导航栏适配
+- 本地 `localStorage` 保存，完全离线运行
+
+### 构建 Android APK
+
+```bash
+npm install
+npm run test          # 51 项移动端回归测试
+npm run sync
+npx cap sync android
+
+# 需要 Android SDK 37 与 JDK 21
+cd android
+gradle assembleDebug
+```
+
+APK 输出路径：`android/app/build/outputs/apk/debug/app-debug.apk`。
+
+### 演示截图与录屏
+
+仓库外的交付目录中包含真实 Android 模拟器生成的演示材料：
+
+- `screenshots/00-overview.png`：五个主要界面总览
+- `screenshots/01-home.png`：首页与总进度环
+- `screenshots/02-courses.png`：多课程进度列表
+- `screenshots/03-detail.png`：知识点清单详情
+- `screenshots/04-add-course-sheet.png`：添加课程底部弹层
+- `screenshots/05-me.png`：数据备份与关于页面
+- `screenshots/examsprint-demo.mp4`：真实模拟器操作录屏（720×1600，H.264 30fps，约 21 秒）
+
+录屏内容依次为：首页总进度环 → 底部导航切到课程 → 进入高等数学详情 → 勾选「多元函数微分学」（42%→50%）→ 打开添加课程弹层并取消 → 首页进度环更新为 36% → 我的页。
+
+截图中的数据均为合成演示数据，并在界面显示“演示数据”标记，不包含真实个人成绩或课程信息。
+
 ## 本地开发
 
 ```bash

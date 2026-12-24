@@ -1,124 +1,217 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ExamSprint - 期末冲刺助手</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#171432">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ExamSprint · 期末冲刺</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>📚 ExamSprint</h1>
-            <p class="subtitle">知识点清单 · 进度可视化 · 考试倒计时 · 智能规划</p>
-        </header>
 
-        <div class="dashboard">
-            <div class="stat-card">
-                <div class="stat-label">总进度</div>
-                <div class="stat-value" id="totalProgress">0%</div>
-                <div class="progress-bar">
-                    <div class="progress-fill" id="totalProgressBar"></div>
-                </div>
-            </div>
+<div class="app" id="app">
 
-            <div class="stat-card">
-                <div class="stat-label">已完成知识点</div>
-                <div class="stat-value"><span id="completedPoints">0</span> / <span id="totalPoints">0</span></div>
-            </div>
-
-            <div class="stat-card highlight">
-                <div class="stat-label">最近考试</div>
-                <div class="stat-value" id="nextExam">未设置</div>
-                <div class="stat-hint" id="daysLeft"></div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-label">每日任务</div>
-                <div class="stat-value" id="dailyTarget">-</div>
-            </div>
+  <!-- ============ 顶部区域 ============ -->
+  <header class="hero" id="hero">
+    <div class="hero-top">
+      <div class="hero-brand">
+        <div class="hero-logo">ES</div>
+        <div>
+          <div class="hero-title">ExamSprint<span class="demo-tag" id="demoTag" hidden>演示数据</span></div>
+          <div class="hero-sub" id="heroSub">期末冲刺助手</div>
         </div>
-
-        <div class="main-content">
-            <div class="sidebar">
-                <div class="add-course-section">
-                    <button class="btn btn-primary" id="addCourseBtn">+ 添加课程</button>
-                </div>
-
-                <div class="course-list" id="courseList">
-                    <div class="empty-state">
-                        <p>暂无课程</p>
-                        <p class="hint">点击上方按钮添加课程</p>
-                    </div>
-                </div>
-
-                <div class="export-section">
-                    <h4>数据管理</h4>
-                    <div class="export-buttons">
-                        <button class="btn btn-secondary btn-sm" id="exportBtn">导出</button>
-                        <button class="btn btn-secondary btn-sm" id="importBtn">导入</button>
-                    </div>
-                    <input type="file" id="importFile" accept=".json" hidden>
-                </div>
-            </div>
-
-            <div class="content-area">
-                <div class="course-detail" id="courseDetail">
-                    <div class="empty-detail">
-                        <h2>欢迎使用 ExamSprint</h2>
-                        <p>添加课程开始规划你的期末复习</p>
-                        <ul>
-                            <li>✅ 管理多门课程知识点</li>
-                            <li>✅ 实时查看复习进度</li>
-                            <li>✅ 考试倒计时提醒</li>
-                            <li>✅ 智能每日任务规划</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 添加/编辑课程模态框 -->
-        <div class="modal" id="courseModal" style="display: none;">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3 id="modalTitle">添加课程</h3>
-                    <button class="modal-close" id="modalClose">✕</button>
-                </div>
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label>课程名称：</label>
-                        <input type="text" id="courseName" placeholder="例如：高等数学">
-                    </div>
-                    <div class="form-group">
-                        <label>考试日期：</label>
-                        <input type="date" id="examDate">
-                    </div>
-                    <div class="form-group">
-                        <label>优先级：</label>
-                        <select id="priority">
-                            <option value="high">高（重点课程）</option>
-                            <option value="medium" selected>中（一般课程）</option>
-                            <option value="low">低（已掌握较好）</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>知识点清单（每行一个）：</label>
-                        <textarea id="knowledgePoints" rows="8" placeholder="例如：&#10;极限与连续&#10;导数与微分&#10;不定积分&#10;定积分&#10;..."></textarea>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-primary" id="saveCourseBtn">保存</button>
-                    <button class="btn btn-secondary" id="cancelCourseBtn">取消</button>
-                </div>
-            </div>
-        </div>
-
-        <footer>
-            <p>⚡ 所有数据保存在浏览器本地，不上传 | 🔒 100% 离线安全</p>
-        </footer>
+      </div>
+      <button class="icon-btn" id="settingsBtn" aria-label="数据管理">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 5 8.9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+        </svg>
+      </button>
     </div>
 
-    <script src="app.js"></script>
+    <!-- 进度环 -->
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#8b8bff"/>
+            <stop offset="55%" stop-color="#c06bff"/>
+            <stop offset="100%" stop-color="#ff8fb1"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-track" cx="60" cy="60" r="52"/>
+        <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"/>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-value" id="ringValue">0<span>%</span></div>
+        <div class="ring-label">总复习进度</div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hs-num" id="statDone">0</div>
+        <div class="hs-label">已掌握</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hs-num" id="statTotal">0</div>
+        <div class="hs-label">知识点</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hs-num" id="statCourses">0</div>
+        <div class="hs-label">门课程</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ 视图容器 ============ -->
+  <main class="views" id="views">
+
+    <!-- 首页 -->
+    <section class="view" id="view-home">
+      <div class="section-head">
+        <h2>最近考试</h2>
+        <span class="pill" id="countdownPill">—</span>
+      </div>
+      <div id="nextExamCard"></div>
+
+      <div class="section-head">
+        <h2>今日目标</h2>
+      </div>
+      <div class="target-card" id="targetCard"></div>
+
+      <div class="section-head">
+        <h2>全部课程</h2>
+        <span class="muted" id="courseCountHint"></span>
+      </div>
+      <div class="mini-list" id="homeCourseList"></div>
+      <div class="list-bottom-space"></div>
+    </section>
+
+    <!-- 课程 -->
+    <section class="view" id="view-courses">
+      <div class="section-head">
+        <h2>我的课程</h2>
+        <button class="ghost-btn" id="sortBtn">按考试排序</button>
+      </div>
+      <div id="courseList"></div>
+      <div class="list-bottom-space"></div>
+    </section>
+
+    <!-- 详情 -->
+    <section class="view" id="view-detail"></section>
+
+    <!-- 我的 -->
+    <section class="view" id="view-me">
+      <div class="section-head"><h2>数据管理</h2></div>
+      <div class="menu-card">
+        <button class="menu-row" id="exportBtn">
+          <span class="menu-ico">⬇</span>
+          <span class="menu-text"><b>导出备份</b><i>保存为 JSON 文件</i></span>
+          <span class="menu-arrow">›</span>
+        </button>
+        <button class="menu-row" id="importBtn">
+          <span class="menu-ico">⬆</span>
+          <span class="menu-text"><b>导入数据</b><i>从备份文件恢复</i></span>
+          <span class="menu-arrow">›</span>
+        </button>
+        <button class="menu-row danger" id="clearBtn">
+          <span class="menu-ico">✕</span>
+          <span class="menu-text"><b>清空所有数据</b><i>操作不可撤销</i></span>
+          <span class="menu-arrow">›</span>
+        </button>
+      </div>
+
+      <div class="section-head"><h2>关于</h2></div>
+      <div class="about-card">
+        <div class="about-logo">ES</div>
+        <div class="about-name">ExamSprint</div>
+        <div class="about-ver">v1.1.0 · 移动版</div>
+        <p class="about-desc">知识点清单 · 进度环 · 考试倒计时 · 每日目标<br>所有数据仅保存在本机，不联网上传。</p>
+      </div>
+      <div class="list-bottom-space"></div>
+    </section>
+
+  </main>
+
+  <!-- ============ 底部导航 ============ -->
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-view="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
+      <span>首页</span>
+    </button>
+    <button class="tab" data-view="courses">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14z"/></svg>
+      <span>课程</span>
+    </button>
+    <button class="tab-fab" id="fabAdd" aria-label="添加课程">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button class="tab" data-view="detail" id="tabDetail">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11M9 12h11M9 19h11"/><circle cx="4.5" cy="5" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="19" r="1.3"/></svg>
+      <span>知识点</span>
+    </button>
+    <button class="tab" data-view="me">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4S18.1 16.4 19.5 20"/></svg>
+      <span>我的</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- ============ 添加/编辑 底部弹层 ============ -->
+<div class="sheet-mask" id="sheetMask"></div>
+<div class="sheet" id="sheet">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head">
+    <h3 id="sheetTitle">添加课程</h3>
+    <button class="icon-btn small" id="sheetClose" aria-label="关闭">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="sheet-body">
+    <label class="field">
+      <span class="field-label">课程名称</span>
+      <input type="text" id="courseName" placeholder="例如：高等数学" autocomplete="off">
+    </label>
+
+    <div class="field-row">
+      <label class="field">
+        <span class="field-label">考试日期</span>
+        <span class="date-field" id="dateField">
+          <input type="date" id="examDate">
+          <span class="date-ph" aria-hidden="true">选择日期</span>
+        </span>
+      </label>
+      <label class="field">
+        <span class="field-label">优先级</span>
+        <select id="priority">
+          <option value="high">高</option>
+          <option value="medium" selected>中</option>
+          <option value="low">低</option>
+        </select>
+      </label>
+    </div>
+
+    <label class="field">
+      <span class="field-label">知识点清单<span class="field-hint">每行一个</span></span>
+      <textarea id="knowledgePoints" rows="7" placeholder="极限与连续&#10;导数与微分&#10;不定积分&#10;定积分"></textarea>
+    </label>
+  </div>
+
+  <div class="sheet-foot">
+    <button class="btn-ghost" id="sheetCancel">取消</button>
+    <button class="btn-primary" id="saveCourseBtn">保存</button>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
+<!-- 轻提示 -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
 </body>
 </html>
