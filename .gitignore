@@ -17,8 +17,8 @@ android/build/
 *.jks
 android/local.properties
 
-# Test and capture artifacts
-screenshots/
+# Test and capture artifacts (raw emulator output; docs/ screenshots stay tracked)
+/screenshots/
 tools/session-*.txt
 *.log
 
